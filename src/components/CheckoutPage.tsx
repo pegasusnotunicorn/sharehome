@@ -421,6 +421,7 @@ const CheckoutForm = ({ sessionId, shippingRates, phone, onPhone, termsAgreed, o
             )}
           </p>
           <ShippingAddressElement onReady={onReady} onLoadError={onLoadError} onChange={handleShippingChange} />
+          {needsPhone && <EuropeDelayAlert compact />}
           {needsPhone && (
             <div className={styles.phoneField}>
               <label className={`${styles.phoneBox} ${phone ? styles.phoneBoxFilled : ""} ${phoneTouched && !phoneValid ? styles.phoneBoxInvalid : ""}`.trim()}>
@@ -893,6 +894,23 @@ const CartSummary = ({
   );
 };
 
+// ── Europe delivery alert ─────────────────────────────────────────────────────
+
+// Shown wherever a European buyer is about to pay: the first wave through the
+// Hungarian fulfillment partner is slow, and they should know before they buy.
+const EuropeDelayAlert = ({ compact = false }: { compact?: boolean }) => (
+  <div className={`${styles.europeAlert} ${compact ? styles.europeAlertCompact : ""}`.trim()} role="note">
+    <p className={styles.europeAlertTitle}>
+      ⚠️ European orders may take up to a few months to arrive
+    </p>
+    <p className={styles.europeAlertBody}>
+      This is my first time shipping with our European fulfillment partner. A slower
+      delivery is the cost of keeping shipping cheap, with <strong>no surprise import
+      duty fees</strong> when it arrives.
+    </p>
+  </div>
+);
+
 // ── International modal ───────────────────────────────────────────────────────
 
 const InternationalModal = ({ onClose }: { onClose: () => void }) => {
@@ -914,9 +932,10 @@ const InternationalModal = ({ onClose }: { onClose: () => void }) => {
         </a>
       </p>
       <p className={styles.modalNotice}>
-        <strong>Please note:</strong> it may take up to a month or two for
-        European shipments to arrive. This is my first time trying something
-        like this, so please understand.
+        <strong>Please note: European orders may take up to a few months to
+        arrive.</strong> It’s my first time working with our European
+        fulfillment partner, and it’s the cost of keeping shipping cheap with
+        no surprise import duty fees. Thank you for understanding!
       </p>
       <div className={modalStyles.actions}>
         <DefaultButton onClick={onClose} text="Got it" />
@@ -1257,6 +1276,12 @@ const CheckoutPage = () => {
               : shippingLine(visitor?.country ?? null, visitor?.canShip ?? null, !!shippingRates?.europe)
         }
       />
+      {/* (the country picked in the form; else the one they seem to be in) */}
+      {!!clientSecret && !!shippingRates?.europe && isEuropeCountry(shipCountry ?? visitor?.country ?? "") && (
+        <div className={styles.europeAlertTop}>
+          <EuropeDelayAlert />
+        </div>
+      )}
       {visitor?.canShip === false && visitor.country && (
         <ShippingWaitlistNotice country={visitor.country} />
       )}

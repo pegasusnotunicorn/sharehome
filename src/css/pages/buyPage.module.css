@@ -1178,3 +1178,45 @@
   outline: 3px solid var(--btn-focus);
   outline-offset: 3px;
 }
+
+/* ── Europe delivery alert ─────────────────────────────────────── */
+
+.europeAlertTop {
+  max-width: 1040px;
+  margin: 0 auto 1.5rem;
+}
+
+.europeAlert {
+  padding: 1rem 1.25rem;
+  border-radius: var(--box-radius);
+  background: #fdecea;
+  border: 2px solid var(--red);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.europeAlertCompact {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.europeAlertTitle {
+  font-family: var(--font-rowdies-regular);
+  font-size: 1.05rem;
+  color: var(--red-edge);
+  margin: 0 0 0.35rem;
+  line-height: 1.35;
+}
+
+.europeAlertBody {
+  font-family: var(--font-roboto-light);
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.europeAlertBody strong {
+  font-family: var(--font-roboto-regular);
+  font-weight: normal;
+}

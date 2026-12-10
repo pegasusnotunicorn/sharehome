@@ -99,9 +99,10 @@ const ThankYouPage = () => {
               {isEurope ? (
                 <p className={styles.notice}>
                   <strong>Please note</strong>
-                  European shipments may take up to a month or two to arrive.
-                  It’s the only way to keep costs down and make sure you don’t pay
-                  any VAT. This is my first time trying something like this, so I
+                  European orders may take up to a few months to arrive. It’s my
+                  first time working with our European fulfillment partner, and it’s
+                  the cost of keeping shipping cheap with no surprise import duty
+                  fees. I
                   truly appreciate your patience and understanding. Thank you for
                   supporting indie game devs! 😊
                 </p>

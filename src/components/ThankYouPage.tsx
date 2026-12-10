@@ -97,14 +97,18 @@ const ThankYouPage = () => {
                 </p>
               )}
               {isEurope ? (
-                <p className={styles.notice}>
-                  <strong>Please note</strong>
-                  European shipments may take up to a month or two to arrive.
-                  It’s the only way to keep costs down and make sure you don’t pay
-                  any VAT. This is my first time trying something like this, so I
-                  truly appreciate your patience and understanding. Thank you for
-                  supporting indie game devs! 😊
-                </p>
+                <div className={styles.europeAlert} role="note">
+                  <p className={styles.europeAlertTitle}>
+                    ⚠️ European orders may take up to a few months to arrive
+                  </p>
+                  <p className={styles.europeAlertBody}>
+                    This is my first time shipping with our European fulfillment
+                    partner. A slower delivery is the cost of keeping shipping cheap,
+                    with <strong>no surprise import duty fees</strong> when it
+                    arrives. I truly appreciate your patience and understanding.
+                    Thank you for supporting indie game devs! 😊
+                  </p>
+                </div>
               ) : (
                 <p className={styles.notice}>
                   <strong>Please note</strong>

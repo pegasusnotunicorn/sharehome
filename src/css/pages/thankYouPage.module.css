@@ -120,6 +120,37 @@
   color: #6b5408; /* (4.5:1 on the note) */
 }
 
+.louWords .europeAlert {
+  margin: 1.1rem 0;
+  padding: 1rem 1.15rem;
+  border-radius: var(--box-radius);
+  background: var(--note);
+  border: 2px solid #e0b100;
+  color: var(--ink);
+  text-align: left;
+}
+
+.louWords .europeAlert p {
+  margin: 0;
+}
+
+.louWords .europeAlertTitle {
+  font-family: var(--font-rowdies-regular);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: #6b5408; /* (4.5:1 on the note) */
+  margin-bottom: 0.35rem;
+}
+
+.louWords .europeAlertBody {
+  font-size: 0.95rem;
+}
+
+.europeAlertBody strong {
+  font-family: var(--font-roboto-regular);
+  font-weight: normal;
+}
+
 /* #endregion */
 
 /* #region--------------------------------------SMALLER SCREENS */
